@@ -997,19 +997,20 @@ svg { display: block; }
 .stat-ic--blue { color: #2f8ce8; }
 .mileage-stats strong { font-size: 16px; font-weight: 800; letter-spacing: -.3px; color: #0f2b55; white-space: nowrap; }
 
+.mileage-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 2px; }
 .mileage-cta {
-  display: flex; align-items: center; gap: 10px; width: 100%;
-  margin-top: 2px; padding: 11px 14px;
-  border: 0; border-radius: 14px; cursor: pointer; text-align: left;
+  display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 0;
+  padding: 11px 8px; border: 0; border-radius: 14px; cursor: pointer; text-align: left;
   background: linear-gradient(100deg, #e6f2ff 0%, #d8ebff 100%);
   transition: filter .2s ease, transform .2s ease;
 }
 .mileage-cta:hover { filter: brightness(.98); transform: translateY(-1px); }
-.cta-full { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
-.cta-sprout { width: 26px; height: 26px; }
-.cta-text { font-size: 13.5px; line-height: 1.36; font-weight: 700; letter-spacing: -.3px; color: #1b63ba; }
-.cta-arrow { width: 17px; height: 17px; color: var(--blue-600); margin-left: auto; }
-.cta-short { display: none; }
+.mileage-cta .ic { width: 25px; height: 25px; color: #2b86e6; }
+.mileage-cta--review { background: linear-gradient(100deg, #fff6df 0%, #ffedc2 100%); }
+.mileage-cta--review .ic { color: #f5b83d; }
+.cta-text { font-size: 13px; line-height: 1.36; font-weight: 600; letter-spacing: -.4px; color: #1b63ba; white-space: nowrap; }
+.cta-text b { font-size: 14.5px; font-weight: 800; }
+.mileage-cta--review .cta-text { color: #7a5410; }
 
 /* ============================================================
    DASHBOARD
@@ -1419,6 +1420,53 @@ svg { display: block; }
 }
 .verify-done .btn-primary { margin-top: 10px; }
 
+/* modal: review */
+.review-event { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #e7eff8; font-size: 14.5px; color: #566a85; }
+.review-event b { color: #3a5274; }
+.review-badge { padding: 4px 10px; border-radius: 999px; background: var(--blue-100); color: var(--blue-700); font-size: 12px; font-weight: 800; letter-spacing: .2px; }
+.review-form { display: flex; flex-direction: column; gap: 20px; }
+.review-form h3, .review-form legend { padding: 0; margin: 0 0 10px; font-size: 16px; font-weight: 800; letter-spacing: -.5px; color: #0e2a54; }
+.review-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+.place-card { padding: 14px 16px; border-radius: 16px; background: #f1f5fa; }
+.place-name { display: flex; align-items: center; gap: 7px; font-size: 16.5px; font-weight: 800; letter-spacing: -.5px; color: #0f294e; }
+.place-name .ic { width: 20px; height: 20px; color: #2b78d8; }
+.place-sub { margin: 3px 0 8px; font-size: 13.5px; color: #5b6f8a; }
+.review-place .gps-panel { margin: 10px 0; }
+.review-place .shot-btn { margin-bottom: 0; }
+
+.stars { display: flex; justify-content: center; gap: 4px; }
+.stars label { position: relative; padding: 2px; cursor: pointer; color: #dbe4ee; transition: color .15s ease, transform .15s ease; }
+.stars label:hover { transform: scale(1.1); }
+.stars label.is-on { color: #f5b83d; }
+.stars .ic { width: 42px; height: 42px; }
+.stars input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.stars label:focus-within { outline: 3px solid rgba(31, 127, 224, .5); border-radius: 10px; }
+.stars-text { margin-top: 6px; text-align: center; font-size: 14px; font-weight: 600; color: #6a7d96; }
+
+.review-text {
+  width: 100%; min-height: 108px; padding: 13px 15px; resize: vertical;
+  border: 1.5px solid #d0dbe8; border-radius: 16px; background: #fbfdff;
+  font: inherit; font-size: 14.5px; line-height: 1.55; color: #12294c;
+}
+.review-text:focus { outline: none; border-color: #4a9bee; box-shadow: 0 0 0 4px rgba(47, 140, 232, .14); }
+.review-photo { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 14px; color: #5b6f8a; }
+.photo-add {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; cursor: pointer;
+  border: 1.5px solid #cbd7e5; border-radius: 12px; background: #fff; font-weight: 700; color: #2b4263;
+}
+.photo-add:hover { background: var(--blue-50); }
+.photo-add .ic { width: 18px; height: 18px; }
+.review-photo input:focus-visible + .photo-add { outline: 3px solid rgba(31, 127, 224, .5); }
+.photo-picked { display: flex; align-items: center; gap: 10px; }
+.photo-picked img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+.photo-picked button { padding: 6px; border: 0; background: none; font: inherit; font-weight: 700; text-decoration: underline; color: #5b708c; cursor: pointer; }
+
+.review-total { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid #e7eff8; font-size: 16px; font-weight: 800; letter-spacing: -.4px; }
+.review-total b { font-size: 23px; color: var(--blue-600); }
+.review-form > .btn-primary { width: 100%; margin-top: -6px; }
+.review-form > .field-error { margin-top: -8px; }
+
 /* modal: report form */
 .report-form { display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 7px; border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -1613,13 +1661,8 @@ svg { display: block; }
   .stat-ic { width: 21px; height: 21px; }
   .mileage-stats strong { font-size: 16.5px; }
 
-  .mileage-cta {
-    justify-content: center; gap: 4px; height: 50px; margin-top: 6px; padding: 0 14px;
-    border-radius: 15px;
-  }
-  .cta-full { display: none; }
-  .cta-short { display: inline; font-size: 15px; font-weight: 800; letter-spacing: -.4px; color: #1a66c4; }
-  .cta-arrow { width: 18px; height: 18px; margin-left: 0; }
+  .mileage-actions { margin-top: 6px; }
+  .mileage-cta { padding: 12px 6px; }
 
   /* ---------- dashboard ---------- */
   .dashboard { padding-top: 22px; padding-bottom: 28px; }
@@ -1759,6 +1802,10 @@ svg { display: block; }
 }
 
 @media (max-width: 360px) {
+  .mileage-cta { gap: 5px; padding-inline: 4px; }
+  .mileage-cta .ic { width: 20px; height: 20px; }
+  .cta-text { font-size: 12px; }
+  .cta-text b { font-size: 13.5px; }
   .verify-step { font-size: 11px; }
   .verify-step b { width: 16px; height: 16px; font-size: 10px; }
 }
@@ -1908,6 +1955,9 @@ svg { display: block; }
     <path d="M4.2 7.6h2.5l1.4-2.2h7.8l1.4 2.2h2.5A1.7 1.7 0 0 1 21.5 9.3v8.5a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V9.3a1.7 1.7 0 0 1 1.7-1.7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
     <circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
   </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
   <symbol id="i-tumbler" viewBox="0 0 24 24">
     <path d="M7.6 6.4h8.8l-1.2 13.3a1.9 1.9 0 0 1-1.9 1.7h-2.6a1.9 1.9 0 0 1-1.9-1.7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
     <path d="M6.6 6.4h10.8M9.6 6.4V3.4h4.8v3M14.4 3.4 15.6 1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2026,14 +2076,16 @@ svg { display: block; }
           </li>
         </ul>
 
-        <button class="mileage-cta" type="button" data-open="verify">
-          <span class="cta-full">
-            <svg class="ic cta-sprout" aria-hidden="true"><use href="#i-sprout-blue"/></svg>
-            <span class="cta-text">음수대에서 텀블러 인증하고<br /><b data-verify-points>100</b>P 받아가세요!</span>
-          </span>
-          <span class="cta-short">텀블러 인증하고 <b data-verify-points>100</b>P 받기</span>
-          <svg class="ic cta-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-        </button>
+        <div class="mileage-actions">
+          <button class="mileage-cta" type="button" data-open="verify">
+            <svg class="ic" aria-hidden="true"><use href="#i-tumbler"/></svg>
+            <span class="cta-text">텀블러 인증하고<br /><b><span data-verify-points>100</span>P 받기</b></span>
+          </button>
+          <button class="mileage-cta mileage-cta--review" type="button" data-open="review">
+            <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>
+            <span class="cta-text">리뷰 쓰고<br /><b><span data-review-points>50</span>P 받기</b></span>
+          </button>
+        </div>
       </aside>
     </div>
   </section>
@@ -4041,20 +4093,30 @@ svg { display: block; }
 ;
   const m = { points: 0, visits: 0, cups: 0, history: [] };
   let fountain = null;
+  const verified = [], reviewed = [];
+  const pass = () => { verified.unshift({ fountainId: fountain.id, verificationId: fountain.id }); return fountain.id; };
   const reply = (status, body) => new Response(JSON.stringify(body), { status });
   window.fetch = async (path, opt = {}) => {
-    if (path === '/api/config') return reply(200, { points: 100, radiusM: 10, maxPhotoBytes: 20971520, demo: true });
+    if (path === '/api/config') return reply(200, { points: 100, reviewPoints: 50, reviewTags: ['물이 깨끗해요', '접근성이 좋아요', '수압이 좋아요', '주변이 깨끗해요', '이용하기 편해요'], minReviewChars: 5, maxReviewChars: 500, radiusM: 10, maxPhotoBytes: 20971520, demo: true });
     if (path === '/api/fountains') return reply(200, fountains);
     if (path === '/api/mileage') return reply(200, m);
+    if (path === '/api/reviews/status') return reply(200, { verified, reviewed });
+    if (path === '/api/reviews') {
+      const f = fountains.find(x => x.id === opt.body.get('verificationId'));
+      reviewed.push(f.id);
+      m.points += 50;
+      m.history.unshift({ type: 'review', points: 50, title: f.name + ' · 리뷰 작성', createdAt: Date.now() });
+      return reply(201, { earned: 50, mileage: m });
+    }
     if (path === '/api/verifications') {
       const b = JSON.parse(opt.body);
       fountain = fountains.find(f => f.id === b.fountainId);
-      if (b.demo) return reply(201, { id: 'preview', distance: null, accuracy: null, demo: true });
+      if (b.demo) return reply(201, { id: pass(), distance: null, accuracy: null, demo: true });
       const distance = L.latLng(b.lat, b.lng).distanceTo([fountain.lat, fountain.lng]);
       const info = { distance, accuracy: b.accuracy };
       if (b.accuracy > 50) return reply(422, { error: 'low_accuracy', message: '', ...info });
       if (distance > 10) return reply(422, { error: 'too_far', message: '', ...info });
-      return reply(201, { id: 'preview', demo: false, ...info });
+      return reply(201, { id: pass(), demo: false, ...info });
     }
     m.points += 100; m.visits += 1; m.cups += 1;
     m.history.unshift({ type: 'tumbler', points: 100, title: fountain.name + ' · 텀블러 인증', createdAt: Date.now() });
@@ -4094,6 +4156,9 @@ svg { display: block; }
   /* ---------- mileage rules & state ---------- */
   // 거리 판정과 적립은 모두 서버가 합니다. 여기 값은 화면 표시용이며 /api/config 로 덮어씁니다.
   let POINTS_PER_VERIFY = 100;
+  let REVIEW_POINTS = 50;
+  let REVIEW_TAGS = [];
+  let REVIEW_CHARS = { min: 5, max: 500 };
   let VERIFY_RADIUS_M = 10;
   let MAX_PHOTO_BYTES = 20 * 1024 * 1024;
   let demoAllowed = false;
@@ -4117,7 +4182,7 @@ svg { display: block; }
   const pad2 = n => String(n).padStart(2, '0');
   const fmtStamp = d => `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 
-  const LEDGER_STYLE = { tumbler: { ic: 'i-tumbler' } };
+  const LEDGER_STYLE = { tumbler: { ic: 'i-tumbler' }, review: { ic: 'i-star' } };
   const stat = key => (state ? fmtNum(state[key]) : '–');
 
   function renderMileageCard() {
@@ -4440,10 +4505,9 @@ svg { display: block; }
     return `<div class="verify-steps">${step(1, '위치 확인')}${step(2, '텀블러 촬영')}${step(3, '포인트 적립')}</div>`;
   }
 
-  function verifyStep1Html() {
-    const g = verify.gps;
+  function gpsPanelHtml({ gps: g, busy }) {
     let panelCls = '', panelTitle = `음수대에서 ${VERIFY_RADIUS_M}m 이내인지 확인해요`, panelDesc = '‘내 위치 확인하기’를 누르고 위치 권한을 허용해 주세요.';
-    if (verify.busy) {
+    if (busy) {
       panelTitle = '현재 위치를 확인하고 있어요…';
       panelDesc = 'GPS 신호를 받는 중이에요. 잠시만 기다려 주세요.';
     } else if (g && g.ok === false) {
@@ -4470,6 +4534,14 @@ svg { display: block; }
         : 'GPS가 켜져 있는지 확인한 뒤 다시 시도해 주세요.';
     }
     return `
+      <div class="gps-panel${panelCls}">
+        <span class="gps-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
+        <span class="gps-text"><strong>${panelTitle}</strong><span>${panelDesc}</span></span>
+      </div>`;
+  }
+
+  function verifyStep1Html() {
+    return `
       ${verifyStepsHtml()}
       <p class="modal-lead">가까운 음수대나 지도에서 선택한 음수대를 고르고, 그 앞에서 내 위치를 확인해요. <b>${VERIFY_RADIUS_M}m 이내</b>일 때만 인증할 수 있어요.</p>
       <label class="field">
@@ -4478,11 +4550,8 @@ svg { display: block; }
           ${fountainOptions(verify.fountainId)}
         </select>
       </label>
-      <div class="gps-panel${panelCls}">
-        <span class="gps-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
-        <span class="gps-text"><strong>${panelTitle}</strong><span>${panelDesc}</span></span>
-      </div>
-      <button class="btn-primary" type="button" data-verify-gps${verify.busy ? ' disabled' : ''}>${g ? '내 위치 다시 확인하기' : '내 위치 확인하기'}</button>
+      ${gpsPanelHtml(verify)}
+      <button class="btn-primary" type="button" data-verify-gps${verify.busy ? ' disabled' : ''}>${verify.gps ? '내 위치 다시 확인하기' : '내 위치 확인하기'}</button>
       ${demoAllowed ? `<button class="link-btn" type="button" data-verify-demo${verify.busy ? ' disabled' : ''}>GPS 없이 데모 위치로 확인하기 (테스트용)</button>` : ''}`;
   }
 
@@ -4513,8 +4582,8 @@ svg { display: block; }
         <span class="point-pop">+${earned}P</span>
         <h3>텀블러 인증 완료!</h3>
         <p>${esc(f.name)}에서 텀블러 인증을 마쳤어요.<br />${earned}P가 적립되어 보유 포인트는 <b>${fmtNum(state.points)}P</b>예요.</p>
-        <button class="btn-primary" type="button" data-open="mileage">적립 내역 확인</button>
-        <button class="link-btn" type="button" data-close>닫기</button>
+        <button class="btn-primary" type="button" data-open="review">리뷰 쓰고 ${REVIEW_POINTS}P 더 받기</button>
+        <button class="link-btn" type="button" data-open="mileage">적립 내역 확인</button>
       </div>`;
   }
 
@@ -4525,6 +4594,10 @@ svg { display: block; }
   }
 
   // 좌표(또는 데모 요청)를 서버로 보내 10m 이내인지 판정받습니다.
+  // v 는 인증 모달(verify) 또는 리뷰 모달(review)의 상태입니다.
+  const isLive = v => v === verify || v === review;
+  const renderGps = v => (v === review ? renderReviewPlace() : renderVerify());
+
   async function requestVerification(v, payload) {
     try {
       const r = await api('/api/verifications', {
@@ -4542,38 +4615,37 @@ svg { display: block; }
       else v.gps = { error: 'api', message: err.message };
     }
     v.busy = false;
-    if (verify === v) renderVerify(); // 그 사이 모달을 닫았다면 무시
+    if (isLive(v)) renderGps(v); // 그 사이 모달을 닫았다면 무시
   }
 
-  function checkGps() {
-    if (!verify || verify.busy) return;
+  function checkGps(v) {
+    if (!v || v.busy) return;
     if (!window.isSecureContext || !('geolocation' in navigator)) {
-      verify.gps = { error: window.isSecureContext ? 'unsupported' : 'insecure' };
-      renderVerify();
+      v.gps = { error: window.isSecureContext ? 'unsupported' : 'insecure' };
+      renderGps(v);
       return;
     }
-    const v = verify;
     v.busy = true;
     v.gps = null;
-    renderVerify();
+    renderGps(v);
     navigator.geolocation.getCurrentPosition(pos => {
-      if (verify !== v) return;
+      if (!isLive(v)) return;
       showMe(pos);
       const { latitude, longitude, accuracy } = pos.coords;
       requestVerification(v, { lat: latitude, lng: longitude, accuracy });
     }, err => {
-      if (verify !== v) return;
+      if (!isLive(v)) return;
       v.busy = false;
       v.gps = { error: err.code === 1 ? 'denied' : err.code === 3 ? 'timeout' : 'unavailable' };
-      renderVerify();
+      renderGps(v);
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   }
 
-  function useDemoPosition() {
-    if (!verify || verify.busy) return;
-    verify.busy = true;
-    renderVerify();
-    requestVerification(verify, { demo: true });
+  function useDemoPosition(v) {
+    if (!v || v.busy) return;
+    v.busy = true;
+    renderGps(v);
+    requestVerification(v, { demo: true });
   }
 
   async function completeVerify() {
@@ -4611,6 +4683,151 @@ svg { display: block; }
     modalBody.innerHTML = verifyDoneHtml(byId(v.fountainId), result.earned);
     modalBody.scrollTop = 0;
     modalEl.focus({ preventScroll: true });
+  }
+
+  /* ---------- review: 위치 인증한 음수대에 리뷰 작성 -> +50P ---------- */
+  const STAR_TEXT = ['별점을 선택해 주세요.', '별로예요', '아쉬워요', '보통이에요', '좋아요', '최고예요!'];
+  let review = null;
+
+  function dropReviewPhoto() {
+    if (review?.photoUrl) URL.revokeObjectURL(review.photoUrl);
+    if (review) { review.photoUrl = null; review.photoFile = null; }
+  }
+
+  function startReview(fountainId) {
+    review = { fountainId: fountainId || nearest(1)[0]?.id, id: null, gps: null, busy: false, sending: false, verified: [], reviewed: [], photoUrl: null, photoFile: null };
+    const r = review;
+    api('/api/reviews/status').then(st => {
+      if (review !== r || r.busy || r.id) return;
+      r.verified = st.verified;
+      r.reviewed = st.reviewed;
+      // 고른 음수대가 없으면 방금 위치를 인증한 음수대를 먼저 보여줍니다.
+      const recent = st.verified.find(v => !st.reviewed.includes(v.fountainId));
+      if (!fountainId && recent) r.fountainId = recent.fountainId;
+      pickReviewFountain(r.fountainId);
+    }).catch(() => { /* 상태를 못 받아도 위치 인증부터 진행할 수 있음 */ });
+  }
+
+  function pickReviewFountain(id) {
+    review.fountainId = id;
+    review.id = review.verified.find(v => v.fountainId === id)?.verificationId ?? null;
+    review.gps = null;
+    renderReviewPlace();
+  }
+
+  function reviewPlaceHtml() {
+    const f = byId(review.fountainId);
+    const done = review.reviewed.includes(review.fountainId);
+    if (review.id && f && !done) {
+      return `
+        <div class="place-card">
+          <p class="place-name"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>${esc(f.name)}</p>
+          <p class="place-sub">${esc(f.address)}</p>
+          <span class="pill pill--ok">위치 인증 완료</span>
+        </div>
+        <button class="link-btn" type="button" data-review-change>다른 음수대 리뷰 쓰기</button>`;
+    }
+    return `
+      <div class="field"><select id="reviewFountain" aria-label="방문한 음수대"${review.busy ? ' disabled' : ''}>${fountainOptions(review.fountainId)}</select></div>
+      ${done
+        ? '<p class="stars-text">이미 리뷰를 작성한 음수대예요. 다른 음수대를 골라 주세요.</p>'
+        : `${gpsPanelHtml(review)}
+          <button class="shot-btn" type="button" data-review-gps${review.busy ? ' disabled' : ''}><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>위치 인증하기</button>
+          ${demoAllowed ? `<button class="link-btn" type="button" data-review-demo${review.busy ? ' disabled' : ''}>GPS 없이 데모 위치로 인증하기 (테스트용)</button>` : ''}`}`;
+  }
+
+  // 입력 중인 내용이 지워지지 않도록 음수대 영역만 다시 그립니다.
+  function renderReviewPlace() {
+    const el = $('#reviewPlace');
+    if (el && review) el.innerHTML = reviewPlaceHtml();
+  }
+
+  function reviewPhotoHtml() {
+    return review.photoUrl
+      ? `<span class="photo-picked"><img src="${review.photoUrl}" alt="첨부한 사진 미리보기" />사진 1장</span><span class="photo-picked"><button type="button" data-review-photo-remove>삭제</button></span>`
+      : `<span>사진 첨부 (선택)</span>
+        <input class="verify-file" id="reviewPhoto" type="file" accept="image/*" />
+        <label class="photo-add" for="reviewPhoto"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>사진 추가</label>`;
+  }
+
+  function reviewModal() {
+    return `
+      <p class="review-event"><span class="review-badge">REVIEW EVENT</span><span>리뷰 작성 시 <b>${REVIEW_POINTS}P</b> 적립</span></p>
+      <form class="review-form" id="reviewForm" novalidate>
+        <section><h3>1. 방문한 음수대</h3><div class="review-place" id="reviewPlace">${reviewPlaceHtml()}</div></section>
+        <fieldset>
+          <legend>2. 음수대 만족도를 평가해 주세요</legend>
+          <div class="stars">
+            ${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="rating" value="${n}" aria-label="${n}점" /><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></label>`).join('')}
+          </div>
+          <p class="stars-text" id="starsText" aria-live="polite">${STAR_TEXT[0]}</p>
+        </fieldset>
+        <fieldset>
+          <legend>3. 어떤 점이 좋았나요?</legend>
+          <div class="chips">${REVIEW_TAGS.map(t => `<label><input type="checkbox" name="tags" value="${esc(t)}" /><span>${esc(t)}</span></label>`).join('')}</div>
+        </fieldset>
+        <section>
+          <h3><label for="reviewContent">4. 이용 후기를 작성해 주세요</label></h3>
+          <textarea class="review-text" id="reviewContent" name="content" maxlength="${REVIEW_CHARS.max}" placeholder="음수대를 이용한 경험을 자유롭게 작성해 주세요."></textarea>
+          <div class="review-photo" id="reviewPhotoRow">${reviewPhotoHtml()}</div>
+        </section>
+        <p class="review-total"><span>리뷰 작성 적립 포인트</span><b>+${REVIEW_POINTS}P</b></p>
+        <p class="field-error" id="reviewError" role="alert" hidden></p>
+        <button class="btn-primary" type="submit">리뷰 등록하고 ${REVIEW_POINTS}P 받기</button>
+      </form>`;
+  }
+
+  function reviewError(message, target) {
+    const el = $('#reviewError');
+    el.textContent = message;
+    el.hidden = !message;
+    target?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (message) toast(message);
+  }
+
+  async function submitReview(form) {
+    const r = review;
+    if (!r || r.sending) return;
+    const data = new FormData(form); // 사진 input 에는 name 이 없어 아래에서 직접 넣습니다.
+    if (!r.id || r.reviewed.includes(r.fountainId)) return reviewError('방문한 음수대의 위치를 먼저 인증해 주세요.', $('#reviewPlace'));
+    if (!data.get('rating')) return reviewError('별점을 선택해 주세요.', $('.stars'));
+    if (data.get('content').trim().length < REVIEW_CHARS.min) return reviewError(`이용 후기를 ${REVIEW_CHARS.min}자 이상 작성해 주세요.`, form.elements.content);
+    data.append('verificationId', r.id);
+    if (r.photoFile) data.append('photo', r.photoFile);
+
+    reviewError('');
+    const btn = $('[type="submit"]', form);
+    const label = btn.textContent;
+    r.sending = true;
+    btn.disabled = true;
+    btn.textContent = '리뷰를 등록하고 있어요…';
+    try {
+      const result = await api('/api/reviews', { method: 'POST', body: data });
+      state = result.mileage;
+      renderMileageCard();
+      toast(`리뷰 등록 완료! ${result.earned}P가 적립되었어요.`);
+      if (review !== r) return;
+      modalTitle.textContent = '리뷰 등록 완료';
+      modalBody.innerHTML = `
+        <div class="success-view">
+          <span class="success-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="point-pop">+${result.earned}P</span>
+          <h3>소중한 리뷰 고마워요!</h3>
+          <p>${esc(byId(r.fountainId).name)} 리뷰를 등록했어요.<br />보유 포인트는 <b>${fmtNum(state.points)}P</b>예요.</p>
+          <button class="btn-primary" type="button" data-open="mileage">적립 내역 확인</button>
+          <button class="link-btn" type="button" data-close>닫기</button>
+        </div>`;
+      modalBody.scrollTop = 0;
+      modalEl.focus({ preventScroll: true });
+    } catch (err) {
+      if (review !== r) { toast(err.message); return; }
+      r.sending = false;
+      btn.disabled = false;
+      btn.textContent = label;
+      if (err.code === 'already_reviewed') { r.reviewed.push(r.fountainId); renderReviewPlace(); loadMileage(); }
+      if (err.code === 'location_required') { r.id = null; r.verified = []; renderReviewPlace(); }
+      reviewError(err.message);
+    }
   }
 
   function reportModal() {
@@ -4660,7 +4877,7 @@ svg { display: block; }
         </details>
         <details>
           <summary>물 마일리지는 어떻게 적립되나요?<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
-          <p>음수대를 선택하고 그 앞에서 <b>${VERIFY_RADIUS_M}m 이내</b>인지 GPS로 확인한 뒤, 음수대에서 텀블러를 촬영해 인증하면 <b>${POINTS_PER_VERIFY}P</b>가 적립됩니다. 적립한 포인트는 마일리지 내역에서 확인할 수 있어요.</p>
+          <p>음수대를 선택하고 그 앞에서 <b>${VERIFY_RADIUS_M}m 이내</b>인지 GPS로 확인한 뒤, 음수대에서 텀블러를 촬영해 인증하면 <b>${POINTS_PER_VERIFY}P</b>가 적립됩니다. 위치를 인증한 음수대에 리뷰를 쓰면 <b>${REVIEW_POINTS}P</b>를 더 받을 수 있어요. 적립한 포인트는 마일리지 내역에서 확인할 수 있어요.</p>
         </details>
       </div>`;
   }
@@ -4687,6 +4904,7 @@ svg { display: block; }
       </div>
       <div class="menu-list">
         <button type="button" data-open="verify"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>텀블러 인증하고 ${POINTS_PER_VERIFY}P 받기<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        <button type="button" data-open="review"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>음수대 리뷰 쓰고 ${REVIEW_POINTS}P 받기<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         <button type="button" data-open="mileage"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>마일리지 적립 내역<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         <button type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>시민 제보하기<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         <button type="button" data-toast="로그아웃되었어요."><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>로그아웃<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
@@ -4696,6 +4914,7 @@ svg { display: block; }
   const TEMPLATES = {
     'fountains': { title: '내 주변 음수대', html: fountainsModal },
     'verify': { title: () => `음수대 인증하고 ${POINTS_PER_VERIFY}P 받기`, html: () => (verify.step === 2 ? verifyStep2Html() : verifyStep1Html()) },
+    'review': { title: () => `음수대 리뷰 작성하고 ${REVIEW_POINTS}P 받기`, html: reviewModal },
     'mileage': { title: '마일리지 적립 내역', html: mileageModal },
     'report': { title: '시민 제보', html: reportModal },
     'water-info': { title: '수돗물 정보', html: waterInfoModal },
@@ -4714,8 +4933,12 @@ svg { display: block; }
     const tpl = TEMPLATES[name];
     if (!tpl) return;
     if (modalRoot.hidden) lastFocus = document.activeElement;
+    const justVerified = verify?.step === 3 ? verify.fountainId : null;
+    dropReviewPhoto();
+    review = null;
     if (name === 'verify') resetVerify(activeId);
     else if (verify) { revokePhoto(); verify = null; }
+    if (name === 'review') startReview(justVerified || activeId);
     modalTitle.textContent = typeof tpl.title === 'function' ? tpl.title() : tpl.title;
     modalBody.innerHTML = tpl.html();
     modalRoot.hidden = false;
@@ -4727,6 +4950,8 @@ svg { display: block; }
   function closeModal() {
     if (modalRoot.hidden) return;
     if (verify) { revokePhoto(); verify = null; }
+    dropReviewPhoto();
+    review = null;
     modalRoot.hidden = true;
     modalBody.innerHTML = '';
     document.body.style.overflow = '';
@@ -4814,11 +5039,50 @@ svg { display: block; }
     modalEl.focus({ preventScroll: true });
   });
 
+  /* ---------- review modal interactions ---------- */
+  modalBody.addEventListener('click', e => {
+    if (!review) return;
+    if (e.target.closest('[data-review-gps]')) checkGps(review);
+    else if (e.target.closest('[data-review-demo]')) useDemoPosition(review);
+    else if (e.target.closest('[data-review-change]')) { review.id = null; review.gps = null; renderReviewPlace(); $('#reviewFountain')?.focus(); }
+    else if (e.target.closest('[data-review-photo-remove]')) { dropReviewPhoto(); $('#reviewPhotoRow').innerHTML = reviewPhotoHtml(); }
+  });
+
+  modalBody.addEventListener('change', e => {
+    if (!review) return;
+    reviewError('');
+    if (e.target.id === 'reviewFountain') pickReviewFountain(e.target.value);
+    else if (e.target.name === 'rating') {
+      const n = Number(e.target.value);
+      $$('.stars label', modalBody).forEach((l, i) => l.classList.toggle('is-on', i < n));
+      $('#starsText').textContent = STAR_TEXT[n];
+    } else if (e.target.id === 'reviewPhoto') {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!isUsablePhoto(file)) { e.target.value = ''; return; }
+      review.photoFile = file;
+      review.photoUrl = URL.createObjectURL(file);
+      $('#reviewPhotoRow').innerHTML = reviewPhotoHtml();
+    }
+  });
+
+  modalBody.addEventListener('submit', e => {
+    if (e.target.id !== 'reviewForm') return;
+    e.preventDefault();
+    submitReview(e.target);
+  });
+
+  function isUsablePhoto(file) {
+    if (!file.type.startsWith('image/')) { toast('이미지 파일만 사용할 수 있어요.'); return false; }
+    if (file.size > MAX_PHOTO_BYTES) { toast(`${Math.floor(MAX_PHOTO_BYTES / 1024 / 1024)}MB 이하의 사진을 사용해 주세요.`); return false; }
+    return true;
+  }
+
   /* ---------- verification modal interactions ---------- */
   modalBody.addEventListener('click', e => {
     if (!verify) return;
-    if (e.target.closest('[data-verify-gps]')) { checkGps(); return; }
-    if (e.target.closest('[data-verify-demo]')) { useDemoPosition(); return; }
+    if (e.target.closest('[data-verify-gps]')) { checkGps(verify); return; }
+    if (e.target.closest('[data-verify-demo]')) { useDemoPosition(verify); return; }
     if (e.target.closest('[data-verify-back]')) { verify.step = 1; verify.gps = null; verify.demo = false; verify.busy = false; renderVerify(); return; }
     if (e.target.closest('[data-verify-submit]')) { completeVerify(); return; }
   });
@@ -4836,8 +5100,7 @@ svg { display: block; }
     if (!input || !verify || verify.busy) return;
     const file = input.files && input.files[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) { toast('이미지 파일만 인증에 사용할 수 있어요.'); return; }
-    if (file.size > MAX_PHOTO_BYTES) { toast(`${Math.floor(MAX_PHOTO_BYTES / 1024 / 1024)}MB 이하의 사진을 사용해 주세요.`); return; }
+    if (!isUsablePhoto(file)) return;
     revokePhoto();
     verify.photoUrl = URL.createObjectURL(file);
     verify.photoFile = file;
@@ -4845,6 +5108,7 @@ svg { display: block; }
   });
 
   modalBody.addEventListener('input', e => {
+    if (e.target.id === 'reviewContent') { reviewError(''); return; }
     if (e.target.id === 'fountainSearch') { $('#fountainResults').innerHTML = fountainRows(e.target.value); return; }
     const field = e.target.closest('.field.is-invalid');
     if (!field) return;
@@ -4863,10 +5127,14 @@ svg { display: block; }
     try {
       const [config, fountains] = await Promise.all([api('/api/config'), api('/api/fountains'), loadMileage()]);
       POINTS_PER_VERIFY = config.points;
+      REVIEW_POINTS = config.reviewPoints;
+      REVIEW_TAGS = config.reviewTags;
+      REVIEW_CHARS = { min: config.minReviewChars, max: config.maxReviewChars };
       VERIFY_RADIUS_M = config.radiusM;
       MAX_PHOTO_BYTES = config.maxPhotoBytes;
       demoAllowed = config.demo;
       $$('[data-verify-points]').forEach(el => { el.textContent = config.points; });
+      $$('[data-review-points]').forEach(el => { el.textContent = config.reviewPoints; });
       FOUNTAINS.push(...fountains);
       renderNearby();
       initMap();
