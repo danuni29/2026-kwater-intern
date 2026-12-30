@@ -894,13 +894,11 @@ svg { display: block; }
 
 .brand-logo { display: block; width: auto; height: 60px; }
 
-.brand-divider { width: 1.5px; height: 30px; border-radius: 2px; background: #d4dde9; }
+.brand-divider { width: 1.5px; height: 44px; border-radius: 2px; background: #d4dde9; }
 
-.brand-name {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 26px; font-weight: 900; letter-spacing: -.9px; color: #0f3a72; white-space: nowrap;
-}
-.brand-name .ic { width: 22px; height: 22px; }
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.brand-word { width: auto; height: 40px; }
+.brand-tagline { font-size: 12px; font-weight: 600; letter-spacing: -.3px; line-height: 1.2; color: #4f6a8c; white-space: nowrap; }
 
 .main-nav {
   flex: 1; min-width: 0; height: 100%;
@@ -1127,7 +1125,18 @@ svg { display: block; }
 .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: var(--shadow-pop); }
 .leaflet-popup-content { margin: 14px 16px; min-width: 190px; font-size: 13px; line-height: 1.5; }
 .pop-name { display: block; padding-right: 12px; font-size: 15px; font-weight: 800; letter-spacing: -.4px; color: #0f294e; }
-.leaflet-popup-content { max-width: 240px; }
+.leaflet-popup-content { max-width: 264px; }
+.pop-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; padding-right: 10px; }
+.pop-head .pop-name { padding-right: 0; }
+.pop-rating { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; color: #5b6f8a; }
+.pop-rating .ic { width: 15px; height: 15px; color: #f5b83d; }
+.pop-rating b { font-weight: 800; color: #22395a; }
+.pop-rating.is-empty .ic { color: #cbd6e3; }
+.pop-reviews {
+  padding: 3px 9px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: var(--blue-50); color: var(--blue-700); font: inherit; font-size: 12px; font-weight: 800;
+}
+.pop-reviews:hover { background: var(--blue-100); }
 .pop-addr { display: block; margin-top: 2px; color: #5b6f8a; }
 .pop-actions { display: flex; gap: 6px; margin-top: 10px; }
 .pop-actions > * {
@@ -1148,6 +1157,41 @@ svg { display: block; }
 .map-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(18, 60, 112, .24); }
 .map-cta .ic:first-child { width: 22px; height: 22px; color: #2383e6; }
 .map-cta .ic:last-child { width: 15px; height: 15px; color: #44587a; }
+
+/* 리뷰 보기 패널: 지도 옆 목록 자리에 뜸 */
+.review-panel {
+  grid-column: 2; grid-row: 1; contain: size; min-width: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid #dfeaf6; border-radius: 20px; background: #fff;
+}
+.review-panel[hidden] { display: none; }
+.has-reviews .nearby-list-wrap { grid-column: 2; grid-row: 1; visibility: hidden; }
+.rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 10px 8px 16px; }
+.rp-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.5px; color: #0f294e; }
+.rp-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: #4a5f7d; cursor: pointer; }
+.rp-close:hover { background: #f1f7ff; }
+.rp-close svg { width: 20px; height: 20px; }
+.rp-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px; }
+.rp-body:focus { outline: none; }
+.rp-summary { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: #f3f8fe; }
+.rp-summary strong { font-size: 28px; font-weight: 800; line-height: 1; color: #0f294e; }
+.rp-summary small { display: block; margin-top: 3px; font-size: 12.5px; color: #5b6f8a; }
+.rp-stars { display: inline-flex; gap: 1px; }
+.rp-stars i { color: #dbe4ee; }
+.rp-stars i.is-on { color: #f5b83d; }
+.rp-stars .ic { width: 15px; height: 15px; }
+.rp-list { list-style: none; margin: 0; padding: 0; }
+.rp-list li { padding: 12px 0; border-bottom: 1px solid #edf3fa; }
+.rp-list li:last-child { border-bottom: 0; }
+.rp-meta { display: flex; align-items: center; gap: 6px; }
+.rp-meta time { margin-left: auto; font-size: 12px; color: #6a7d96; }
+.rp-meta .pill { padding: 2px 8px; font-size: 11px; }
+.rp-sample { background: #eef1f5; color: #55657a; }
+.rp-list p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #263c5c; white-space: pre-line; overflow-wrap: anywhere; }
+.rp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.rp-tags span { padding: 2px 8px; border-radius: 999px; background: #f1f6fc; font-size: 12px; color: #4f6a8c; }
+.rp-empty { margin: 0; padding: 44px 0; text-align: center; font-size: 14px; line-height: 1.6; color: #5b6f8a; }
+.rp-write { flex: none; margin: 8px 12px 10px; padding: 8px; border: 0; border-radius: 12px; cursor: pointer; background: linear-gradient(100deg, #fff6df 0%, #ffedc2 100%); color: #7a5410; font-size: 14.5px; font-weight: 800; }
 
 /* list */
 .nearby-list-wrap { display: flex; flex-direction: column; min-width: 0; }
@@ -1193,28 +1237,59 @@ svg { display: block; }
 
 .nearby-sheet { display: none; }
 
-/* ---------- 물과 함께하는 생활 ---------- */
-.living {
-  padding: 20px 24px 22px;
-  display: flex; flex-direction: column; gap: 12px;
-  min-width: 0;
-}
-.living-grid { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+/* ---------- 오늘의 수돗물 수질 ---------- */
+.quality { padding: 20px 24px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.q-more { display: inline-flex; align-items: center; gap: 2px; flex: none; padding: 6px; border: 0; border-radius: 10px; background: none; cursor: pointer; font-size: 14px; font-weight: 700; color: #4f6a8c; white-space: nowrap; }
+.q-more:hover { background: #f2f8ff; color: var(--blue-600); }
+.q-more .ic { width: 14px; height: 14px; }
+.quality-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.quality-body ul { list-style: none; margin: 0; padding: 0; }
+.q-empty { margin: auto; padding: 40px 0; font-size: 14px; color: #5b6f8a; }
 
-.tile {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  padding: 18px 8px 16px; border: 1.5px solid #e4edf8; border-radius: 20px; background: #fff; cursor: pointer;
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-}
-.tile:hover { transform: translateY(-3px); border-color: #b9d9fb; box-shadow: 0 12px 24px rgba(24, 90, 160, .13); }
-.tile:active { transform: translateY(-1px); }
+.q-plants { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 13px; background: #eef4fb; }
+.q-plants button { padding: 7px 4px; border: 0; border-radius: 10px; background: none; cursor: pointer; font-size: 13.5px; font-weight: 700; letter-spacing: -.3px; color: #4f6a8c; white-space: nowrap; }
+.q-plants button[aria-pressed="true"] { background: #fff; color: var(--blue-700); box-shadow: 0 2px 6px rgba(24, 90, 160, .16); }
 
-.tile-ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 2px; color: #2f8ce8; }
-.tile-ic svg { width: 36px; height: 36px; fill: url(#g-tile); filter: drop-shadow(0 4px 5px rgba(26, 100, 190, .22)); }
-.tile-ic--line svg { width: 38px; height: 38px; }
+.q-verdict { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #eef1f5; color: #46566b; }
+.q-verdict.is-ok { background: linear-gradient(100deg, #e2f1ff, #cfe7ff); color: #0b5cab; }
+.q-verdict.is-bad { background: #fdebe7; color: #b3290d; }
+.q-ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: currentColor; }
+.q-ic .ic { width: 22px; height: 22px; color: #fff; }
+.q-verdict strong { display: block; white-space: nowrap; font-size: 20px; font-weight: 800; letter-spacing: -.7px; line-height: 1.25; }
+.q-verdict small { font-size: 13px; color: #3f5b7c; }
+.q-verdict time { margin-left: auto; text-align: right; font-size: 12px; line-height: 1.4; color: #3f5b7c; white-space: nowrap; }
 
-.tile-label { font-size: 17.5px; font-weight: 800; letter-spacing: -.6px; color: #10294e; }
-.tile-desc { font-size: 13px; line-height: 1.45; font-weight: 500; letter-spacing: -.3px; color: #6a7d96; text-align: center; }
+.q-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.q-gauges li { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.q-gauges b { font-size: 13.5px; font-weight: 700; color: #22395a; }
+.gauge { width: 100%; max-width: 120px; }
+.gauge path { fill: none; stroke-width: 13; }
+.g-ok { stroke: #2f8ce8; }
+.g-bad { stroke: #f0a093; }
+.gauge .g-needle { stroke: #22395a; stroke-width: 3.2; stroke-linecap: round; }
+.g-hub { fill: #22395a; }
+.q-gauges strong { font-size: 19px; font-weight: 800; line-height: 1.3; color: #0f294e; }
+.q-gauges strong small { margin-left: 2px; font-size: 11.5px; font-weight: 600; }
+.q-gauges small { font-size: 12px; color: #5b6f8a; white-space: nowrap; }
+.q-state { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.q-state.is-ok { color: #0b69b5; }
+.q-state.is-bad { color: #c62f10; }
+.q-state.is-none { color: #5b6f8a; }
+
+.q-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.q-rows li { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; background: #f5f9fe; font-size: 13px; color: #22395a; }
+.q-rows .q-state { margin-left: auto; }
+.q-note { margin: 0; font-size: 12px; line-height: 1.5; color: #5b6f8a; }
+.q-note a { color: var(--blue-700); }
+
+.q-h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -.5px; color: #0f294e; }
+.q-h3 small { margin-left: 4px; font-size: 13px; font-weight: 600; color: #5b6f8a; }
+.q-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #22395a; }
+.q-table th, .q-table td { padding: 9px 6px; border-bottom: 1px solid #e7eff8; text-align: center; white-space: nowrap; }
+.q-table thead th { background: #f1f7ff; font-size: 13px; }
+.q-table tbody th { text-align: left; white-space: normal; font-weight: 800; }
+.q-table tbody th small { display: block; font-size: 12px; font-weight: 500; line-height: 1.4; color: #5b6f8a; }
+.q-table + .q-note { margin: 10px 0 22px; }
 
 /* ---------- banner ---------- */
 .banner {
@@ -1474,6 +1549,7 @@ svg { display: block; }
 .photo-picked img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
 .photo-picked button { padding: 6px; border: 0; background: none; font: inherit; font-weight: 700; text-decoration: underline; color: #5b708c; cursor: pointer; }
 
+.review-public { margin: -8px 0 -6px; font-size: 13px; color: #5b6f8a; }
 .review-total { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid #e7eff8; font-size: 16px; font-weight: 800; letter-spacing: -.4px; }
 .review-total b { font-size: 23px; color: var(--blue-600); }
 .review-form > .btn-primary { width: 100%; margin-top: -6px; }
@@ -1610,13 +1686,13 @@ svg { display: block; }
   .mileage { padding: 20px 22px 18px; }
 }
 
-/* small laptops: stack the living card below the map card */
+/* small laptops: stack the quality card below the map card */
 @media (min-width: 1024px) and (max-width: 1179px) {
   .dash-grid { grid-template-columns: minmax(0, 1fr); }
   .nearby-body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .living-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tile { padding: 18px 10px 16px; }
   .mileage { width: clamp(320px, 28vw, 350px); }
+  .brand { gap: 14px; }
+  .main-nav { gap: clamp(8px, 1.8vw, 22px); }
 }
 
 /* ============================================================
@@ -1703,7 +1779,14 @@ svg { display: block; }
     padding: 2px 14px; border-radius: 18px; background: #fff;
     box-shadow: 0 10px 28px rgba(18, 60, 112, .18);
   }
-  .has-popup .nearby-sheet { display: none; }
+  .leaflet-popup-content { min-width: 0; max-width: min(234px, calc(100vw - 156px)); }
+  .has-popup .nearby-sheet, .has-reviews .nearby-sheet { display: none; }
+  .review-panel {
+    position: fixed; z-index: 80; left: 0; right: 0; bottom: 0; contain: none;
+    max-height: 62vh; max-height: 62dvh; padding-bottom: env(safe-area-inset-bottom);
+    border: 0; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 34px rgba(18, 60, 112, .24);
+  }
+  .rp-write { padding: 14px; }
   .sheet-row {
     display: flex; align-items: center; gap: 8px; width: 100%;
     padding: 13px 2px; border: 0; background: none; cursor: pointer; text-align: left;
@@ -1719,24 +1802,8 @@ svg { display: block; }
   .sheet-row--sub > span { font-size: 14px; font-weight: 700; letter-spacing: -.3px; color: #22395a; }
   .sheet-row--sub > .ic:last-child { position: absolute; right: 2px; }
 
-  /* living — tiles sit directly on the page background */
-  .living {
-    padding: 0 2px; gap: 12px; border-radius: 0;
-    background: transparent; box-shadow: none;
-  }
-  .living .card-title { font-size: 20px; gap: 7px; }
-  .living-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .tile {
-    padding: 15px 6px 13px; border-radius: 18px; border-color: #e1ecf8; gap: 5px;
-    box-shadow: 0 8px 20px rgba(31, 86, 150, .09);
-  }
-  .tile:hover { box-shadow: 0 10px 22px rgba(31, 86, 150, .13); }
-  .tile-ic { width: 38px; height: 38px; margin-bottom: 1px; }
-  .tile-ic svg { width: 32px; height: 32px; }
-  .tile-ic--line svg { width: 34px; height: 34px; }
-  .tile-label { font-size: clamp(13.5px, 3.8vw, 15.5px); letter-spacing: -.5px; }
-  .tile-desc { display: none; }
-  .tile--info { display: none; }
+  .quality { padding: 16px 16px 14px; border-radius: 26px; }
+  .quality .card-title { font-size: 20px; gap: 7px; }
 
   /* banner */
   .banner {
@@ -1785,9 +1852,6 @@ svg { display: block; }
 @media (min-width: 700px) and (max-width: 1023px) {
   .hero-inner, .dashboard { max-width: 720px; }
   .map { height: 380px; }
-  .living-grid { gap: 14px; }
-  .tile { padding: 20px 8px 18px; }
-  .tile-label { font-size: 16px; }
 }
 
 /* small phones */
@@ -1811,6 +1875,12 @@ svg { display: block; }
   .verify-step { font-size: 12px; padding: 7px 2px; gap: 4px; }
   .verify-banner { padding: 11px 12px; gap: 10px; }
   .vb-text strong { font-size: 13.5px; }
+}
+
+@media (max-width: 400px) {
+  .q-plants span { display: none; }
+  .q-verdict { gap: 9px; padding-inline: 11px; }
+  .q-table th, .q-table td { padding-inline: 4px; font-size: 13px; }
 }
 
 @media (max-width: 360px) {
@@ -1841,7 +1911,7 @@ svg { display: block; }
 </style>
 </head>
 <body>
-<p style="background:#0d2342;color:#fff;text-align:center;font-size:13px;padding:6px 12px">미리보기 · 음수대 위치는 실제 데이터이고, 포인트는 저장되지 않아요</p>
+<p style="background:#0d2342;color:#fff;text-align:center;font-size:13px;padding:6px 12px">미리보기 · 음수대 위치는 실제 데이터이고, 포인트와 리뷰는 저장되지 않아요 · ‘예시’ 리뷰는 화면 확인용이에요</p>
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <!-- ============================================================
@@ -1985,7 +2055,15 @@ svg { display: block; }
     <a class="brand" href="#top" aria-label="K-water 물한모금 홈">
       <img class="brand-logo" src="data:image/png;base64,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" width="195" height="136" alt="" />
       <span class="brand-divider" aria-hidden="true"></span>
-      <span class="brand-name">물한모금 <svg class="ic" aria-hidden="true"><use href="#i-drop-color"/></svg></span>
+      <span class="brand-text">
+        <!-- 워드마크: Jua 글꼴(SIL OFL 1.1) 외곽선 + 물방울 -->
+        <svg class="brand-word" viewBox="10 -1035 3240 1079" aria-hidden="true">
+          <defs><linearGradient id="g-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f3f86"/><stop offset="1" stop-color="#1c7be0"/></linearGradient></defs>
+          <path fill="url(#g-word)" d="M698 -50Q714 -48 726 -42Q738 -36 743 -20Q755 16 717 31Q705 36 693 37Q681 38 670 38H205Q185 38 164 38Q142 37 120 36Q99 35 85 21Q71 7 69 -16L66 -86Q65 -97 66 -112Q67 -127 76 -137Q90 -152 114 -156Q137 -160 159 -160Q173 -160 206 -160Q238 -160 294 -160Q350 -159 432 -159Q515 -159 629 -159V-195H137Q127 -195 119 -195Q111 -195 103 -197Q94 -199 87 -201Q80 -203 75 -211Q61 -232 68 -254Q71 -262 77 -266Q83 -271 91 -274Q99 -277 106 -278Q114 -279 120 -280Q135 -283 151 -283Q165 -283 182 -283Q198 -283 221 -282Q244 -282 274 -282Q305 -282 346 -282Q346 -296 347 -306Q348 -317 348 -334Q325 -334 288 -334Q251 -335 212 -336Q173 -336 137 -337Q101 -338 81 -340Q65 -342 56 -344Q46 -347 33 -359Q26 -365 23 -375Q20 -385 20 -396Q20 -417 33 -430Q40 -438 52 -442Q64 -446 75 -448Q86 -450 94 -450Q103 -450 104 -450H676Q691 -450 706 -450Q721 -450 735 -449Q749 -448 762 -445Q776 -442 787 -432Q798 -424 800 -414Q801 -404 801 -392Q801 -377 792 -365Q784 -353 769 -348Q749 -340 728 -338Q706 -337 685 -336Q636 -334 586 -334Q537 -334 486 -334Q487 -319 486 -308Q485 -296 485 -282H639Q690 -282 717 -266Q744 -251 744 -216V-145Q744 -131 738 -118Q731 -104 715 -95Q702 -87 689 -86Q676 -86 663 -86H189V-50ZM126 -506Q123 -506 123 -508Q113 -516 110 -532Q106 -547 106 -558Q105 -576 104 -594Q102 -612 102 -629Q102 -655 102 -680Q102 -705 107 -730Q110 -746 117 -756Q124 -765 139 -771Q153 -776 167 -778Q181 -780 195 -782Q212 -784 230 -783Q248 -782 266 -782H456Q481 -782 494 -782Q508 -782 519 -782Q530 -782 544 -782Q557 -783 582 -783Q591 -783 600 -783Q608 -783 617 -782Q636 -781 656 -779Q676 -777 693 -769Q713 -761 720 -742Q727 -724 728 -704Q730 -681 728 -658Q727 -636 727 -613Q726 -593 726 -573Q725 -553 720 -533Q717 -522 713 -514Q709 -505 697 -501Q686 -497 674 -496Q662 -495 651 -495H219Q209 -495 200 -496Q190 -496 180 -497Q167 -498 152 -498Q137 -498 126 -506ZM221 -623Q221 -618 222 -614Q222 -609 224 -607Q226 -605 231 -604Q236 -604 241 -604Q246 -604 253 -605H516Q530 -604 543 -603Q554 -602 566 -602Q579 -602 588 -604Q599 -605 600 -610Q602 -614 604 -623Q605 -631 605 -642Q605 -652 599 -660Q592 -668 579 -668Q566 -669 557 -668H466Q463 -668 442 -668Q421 -668 396 -668Q372 -668 351 -668Q330 -668 327 -668Q306 -670 285 -670Q264 -669 242 -668Q233 -668 229 -668Q225 -667 223 -658Q221 -651 221 -644Q221 -638 221 -632ZM1316 -499Q1316 -452 1295 -410Q1274 -368 1236 -339Q1202 -314 1162 -304Q1121 -294 1080 -297Q1039 -300 1001 -316Q963 -331 934 -357Q904 -383 886 -419Q868 -455 868 -499Q868 -539 880 -571Q892 -603 913 -628H895Q870 -628 853 -644Q836 -659 836 -681Q836 -704 853 -720Q870 -735 895 -735H1027V-767Q1027 -787 1044 -800Q1061 -814 1085 -814Q1109 -814 1126 -800Q1143 -787 1143 -767V-735H1282Q1307 -735 1324 -720Q1341 -704 1341 -681Q1341 -659 1324 -644Q1307 -628 1282 -628H1270Q1291 -603 1304 -571Q1316 -539 1316 -499ZM1044 27Q1003 27 978 10Q953 -8 953 -31V-175Q951 -197 953 -220Q955 -241 970 -254Q984 -267 1007 -267Q1012 -267 1025 -266Q1038 -266 1043 -264Q1056 -260 1064 -252Q1071 -244 1075 -234Q1079 -223 1080 -212Q1081 -200 1082 -189Q1082 -185 1082 -170Q1083 -156 1084 -140Q1084 -123 1084 -109Q1085 -95 1086 -92Q1089 -91 1102 -90Q1116 -88 1153 -88Q1185 -88 1192 -89Q1200 -90 1201 -90H1528Q1528 -90 1534 -88Q1541 -86 1549 -82Q1557 -77 1564 -70Q1571 -62 1573 -52Q1578 -14 1560 7Q1548 21 1534 24Q1520 27 1519 27ZM1545 -453V-322Q1544 -311 1542 -300Q1540 -288 1533 -277Q1526 -264 1515 -258Q1499 -247 1480 -247Q1464 -247 1451 -255Q1440 -261 1434 -270Q1427 -279 1424 -287Q1420 -295 1419 -302Q1418 -308 1418 -308V-689Q1418 -694 1420 -712Q1421 -729 1427 -741Q1438 -762 1471 -765Q1508 -770 1528 -750Q1534 -742 1537 -734Q1540 -727 1542 -719Q1545 -709 1546 -698Q1546 -687 1545 -676V-565Q1549 -565 1561 -564Q1573 -563 1586 -562Q1599 -562 1610 -561Q1622 -560 1626 -559Q1647 -555 1656 -548Q1665 -540 1668 -529Q1670 -518 1670 -504Q1670 -489 1664 -479Q1651 -459 1626 -456Q1601 -453 1569 -453ZM1112 -410Q1144 -416 1168 -438Q1191 -461 1191 -499Q1191 -529 1176 -549Q1162 -569 1140 -580Q1118 -590 1092 -590Q1066 -591 1044 -581Q1022 -571 1008 -550Q993 -530 993 -499Q993 -472 1004 -453Q1015 -434 1032 -423Q1049 -412 1070 -409Q1091 -406 1112 -410ZM2375 -149Q2378 -148 2381 -148Q2384 -149 2387 -149Q2404 -147 2418 -142Q2433 -138 2447 -126Q2461 -112 2461 -91Q2461 -80 2458 -68Q2454 -55 2448 -48Q2440 -40 2428 -36Q2416 -32 2405 -30Q2394 -29 2386 -29Q2377 -29 2376 -29H1816Q1811 -29 1806 -28Q1801 -28 1796 -28Q1775 -27 1751 -28Q1727 -30 1710 -44Q1689 -63 1689 -87Q1689 -102 1698 -118Q1707 -134 1722 -140Q1742 -148 1764 -148Q1785 -148 1807 -149H1812Q1899 -151 1991 -149L1990 -284Q1978 -284 1966 -284Q1954 -285 1942 -286Q1916 -288 1886 -286Q1856 -285 1831 -287Q1805 -289 1784 -300Q1762 -310 1757 -338Q1752 -366 1750 -392Q1749 -417 1748 -442Q1748 -466 1748 -491Q1749 -516 1749 -545V-615Q1749 -628 1748 -644Q1748 -660 1750 -676Q1753 -692 1760 -705Q1766 -718 1780 -725Q1795 -732 1814 -736Q1833 -741 1852 -743Q1872 -745 1892 -746Q1911 -746 1928 -746H2250Q2251 -746 2262 -746Q2274 -745 2290 -742Q2306 -740 2322 -736Q2339 -733 2349 -727Q2361 -720 2368 -704Q2375 -689 2378 -673Q2382 -657 2382 -644Q2383 -632 2383 -631V-438Q2383 -415 2382 -392Q2382 -369 2378 -346Q2376 -332 2371 -318Q2366 -304 2352 -297Q2335 -289 2308 -288Q2281 -288 2263 -289Q2242 -289 2221 -288Q2200 -286 2179 -286H2151H2130L2132 -149Q2160 -149 2181 -150Q2202 -150 2222 -150Q2241 -150 2261 -150Q2281 -150 2307 -149Q2325 -148 2342 -150Q2359 -151 2375 -149ZM2188 -412Q2197 -414 2206 -413Q2215 -412 2225 -416Q2231 -419 2234 -424Q2237 -430 2238 -436Q2238 -443 2238 -450Q2237 -457 2237 -463V-547Q2237 -563 2237 -574Q2237 -586 2232 -593Q2228 -600 2215 -603Q2202 -606 2177 -607H1981Q1981 -607 1974 -607Q1966 -607 1956 -606Q1945 -606 1934 -605Q1923 -604 1915 -603Q1902 -601 1894 -592Q1886 -583 1886 -570L1888 -436Q1890 -424 1898 -418Q1907 -413 1918 -411Q1929 -409 1940 -410Q1952 -410 1961 -410ZM2569 18Q2568 18 2566 16Q2556 8 2552 -6Q2549 -20 2549 -31Q2548 -49 2546 -67Q2545 -85 2545 -102Q2545 -128 2545 -149Q2545 -170 2550 -195Q2553 -211 2560 -220Q2567 -230 2582 -236Q2610 -247 2638 -247H3089Q3108 -246 3128 -244Q3148 -242 3166 -234Q3186 -226 3192 -212Q3199 -197 3201 -177Q3202 -160 3202 -138Q3203 -116 3202 -94Q3201 -71 3199 -49Q3197 -27 3192 -9Q3189 2 3185 10Q3181 19 3169 23Q3158 27 3146 28Q3135 29 3124 29L2623 27Q2610 26 2595 26Q2580 26 2569 18ZM2616 -604Q2599 -605 2583 -610Q2567 -614 2555 -622Q2543 -630 2538 -643Q2533 -656 2538 -675Q2546 -707 2577 -723Q2600 -736 2626 -738Q2651 -740 2677 -740Q2685 -741 2694 -741Q2702 -741 2710 -741Q2718 -742 2726 -742Q2735 -742 2744 -742Q2752 -742 2786 -742Q2821 -742 2861 -742Q2901 -741 2935 -740Q2969 -740 2977 -740Q2993 -739 3008 -738Q3024 -738 3040 -738Q3064 -738 3088 -736Q3112 -733 3135 -726Q3157 -719 3160 -704Q3164 -688 3167 -668Q3170 -646 3172 -629Q3173 -612 3172 -596Q3172 -580 3170 -563Q3168 -546 3166 -524Q3164 -504 3159 -488Q3154 -472 3134 -464Q3118 -458 3095 -457Q3072 -456 3059 -470Q3048 -481 3046 -500Q3045 -518 3043 -533Q3041 -547 3042 -563Q3043 -579 3035 -590Q3028 -599 3016 -602Q3005 -606 2992 -606Q2980 -607 2968 -606Q2955 -606 2946 -606H2692Q2686 -606 2678 -606Q2670 -605 2662 -604Q2643 -602 2616 -604ZM3125 -424Q3141 -424 3162 -424Q3182 -424 3199 -419Q3216 -414 3228 -402Q3240 -389 3240 -363Q3240 -339 3220 -321Q3204 -307 3182 -306Q3159 -304 3139 -305Q3138 -305 3134 -306Q3129 -306 3112 -306Q3096 -306 3061 -306Q3026 -306 2964 -306Q2901 -306 2805 -306Q2709 -306 2570 -306Q2569 -306 2561 -306Q2553 -306 2542 -308Q2532 -310 2521 -314Q2510 -317 2503 -325Q2491 -338 2491 -360Q2491 -381 2504 -394Q2517 -406 2531 -414Q2545 -422 2560 -424Q2563 -424 2566 -424Q2569 -423 2572 -424Q2586 -426 2602 -424Q2618 -423 2635 -424Q2687 -426 2740 -425Q2794 -424 2852 -424Q2915 -424 2986 -425Q3057 -426 3125 -424ZM2664 -96Q2664 -91 2664 -86Q2665 -81 2668 -79Q2670 -77 2674 -76Q2679 -76 2684 -76Q2689 -76 2696 -77H2989Q3003 -76 3016 -75Q3027 -74 3039 -74Q3051 -74 3061 -76Q3071 -77 3073 -82Q3075 -87 3076 -96Q3077 -104 3077 -114Q3077 -125 3071 -133Q3064 -141 3052 -142Q3039 -142 3029 -141H2771Q2749 -143 2728 -142Q2707 -142 2685 -141Q2677 -141 2672 -140Q2668 -140 2666 -131Q2664 -124 2664 -118Q2664 -111 2664 -105Q2665 -103 2664 -101Q2664 -99 2664 -96Z"/>
+          <path fill="#35b3f2" stroke="#fff" stroke-width="44" paint-order="stroke" d="M1097 -1020C1159 -940 1209 -885 1209 -822A112 112 0 0 1 985 -822C985 -885 1035 -940 1097 -1020Z"/>
+        </svg>
+        <span class="brand-tagline">내 주변 물 한 모금, 쌓이는 혜택</span>
+      </span>
     </a>
 
     <nav class="main-nav" aria-label="주요 메뉴">
@@ -2132,6 +2210,16 @@ svg { display: block; }
             <button class="more-btn" type="button" data-open="fountains">더보기 <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
           </div>
 
+          <!-- 리뷰 보기: PC는 지도 옆, 모바일은 아래에서 올라옴 -->
+          <section class="review-panel" id="reviewPanel" aria-labelledby="reviewPanelTitle" hidden>
+            <header class="rp-head">
+              <h3 id="reviewPanelTitle"></h3>
+              <button class="rp-close" type="button" data-reviews-close aria-label="리뷰 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+            </header>
+            <div class="rp-body" id="reviewPanelBody" tabindex="-1" aria-live="polite"></div>
+            <button class="rp-write" type="button" data-open="review">리뷰 쓰고 <span data-review-points>50</span>P 받기</button>
+          </section>
+
           <!-- mobile overlay sheet -->
           <div class="nearby-sheet">
             <button class="sheet-row sheet-row--main" type="button" data-open="fountains">
@@ -2149,33 +2237,15 @@ svg { display: block; }
         </div>
       </section>
 
-      <!-- 물과 함께하는 생활 -->
-      <section class="living card" aria-labelledby="living-title">
-        <h2 class="card-title" id="living-title">
-          <svg class="ic title-ic" aria-hidden="true"><use href="#i-drop-color"/></svg>물과 함께하는 생활
-        </h2>
-        <div class="living-grid">
-          <button class="tile" type="button" data-open="fountains">
-            <span class="tile-ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
-            <span class="tile-label">음수대 찾기</span>
-            <span class="tile-desc">가까운 음수대를<br />찾아보세요</span>
-          </button>
-          <button class="tile" type="button" data-open="mileage">
-            <span class="tile-ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
-            <span class="tile-label">마일리지</span>
-            <span class="tile-desc">음수대 이용하고<br />포인트 받기</span>
-          </button>
-          <button class="tile" type="button" data-open="report">
-            <span class="tile-ic tile-ic--line"><svg aria-hidden="true"><use href="#i-megaphone"/></svg></span>
-            <span class="tile-label">시민 제보</span>
-            <span class="tile-desc">고장·불편사항을<br />신고해주세요</span>
-          </button>
-          <button class="tile tile--info" type="button" data-open="water-info">
-            <span class="tile-ic"><svg aria-hidden="true"><use href="#i-info"/></svg></span>
-            <span class="tile-label">수돗물 정보</span>
-            <span class="tile-desc">수질, 이용 안내를<br />확인해보세요</span>
-          </button>
-        </div>
+      <!-- 오늘의 수돗물 수질 -->
+      <section class="quality card" aria-labelledby="quality-title">
+        <header class="card-head">
+          <h2 class="card-title" id="quality-title">
+            <svg class="ic title-ic" aria-hidden="true"><use href="#i-drop-color"/></svg>대전 수돗물 수질
+          </h2>
+          <button class="q-more" type="button" data-open="water-info">자세히 <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </header>
+        <div class="quality-body" id="quality"><p class="q-empty">수질 정보를 불러오고 있어요…</p></div>
       </section>
     </div>
 
@@ -2287,19 +2357,64 @@ svg { display: block; }
 {"id":"YS-038","name":"외삼동 여가녹지","district":"노은2동","address":"유성구 외삼동 344-2","water":"상수도","count":1,"accuracy":"park","lat":36.3999,"lng":127.30742}
 ]
 ;
+  const waterQuality = {
+  "source": "https://www.waterworks.daejeon.kr/kor/waterTodayph/findList",
+  "plants": [
+    {
+      "name": "송촌",
+      "turbidity": 0.03,
+      "ph": 7.3,
+      "chlorine": 0.67,
+      "color": 0,
+      "taste": "적합",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "신탄진",
+      "turbidity": 0.04,
+      "ph": 7,
+      "chlorine": 0.63,
+      "color": 0,
+      "taste": "적합",
+      "date": "2026-12-29"
+    },
+    {
+      "name": "월평",
+      "turbidity": 0.06,
+      "ph": 7.2,
+      "chlorine": 0.72,
+      "color": 0,
+      "taste": "적합",
+      "date": "2026-12-29"
+    }
+  ]
+}
+;
   const m = { points: 0, visits: 0, cups: 0, history: [] };
   let fountain = null;
   const verified = [], reviewed = [];
+  // 화면 확인용 예시 리뷰. 실제 이용자가 쓴 글이 아니며 화면에 '예시'로 표시됩니다.
+  const ago = d => Date.now() - d * 86400000;
+  const sample = (rating, days, content, ...tags) => ({ rating, content, tags, createdAt: ago(days), mine: false, sample: true });
+  const reviews = {
+    'YS-001': [sample(5, 2, '산책하다가 텀블러 채우기 좋았어요.', '물이 깨끗해요', '이용하기 편해요'), sample(4, 9, '물은 시원한데 위치를 찾는 데 조금 걸렸어요.', '수압이 좋아요')],
+    'YS-002': [sample(5, 1, '운동 끝나고 바로 마실 수 있어서 자주 와요.', '접근성이 좋아요'), sample(5, 6, '주변이 깔끔하게 관리되고 있어요.', '주변이 깨끗해요', '물이 깨끗해요'), sample(3, 15, '수압이 약한 편이라 텀블러를 채우는 데 시간이 걸려요.')],
+    'YS-032': [sample(4, 3, '역에서 가까워서 들르기 편해요.', '접근성이 좋아요')],
+  };
   const pass = () => { verified.unshift({ fountainId: fountain.id, verificationId: fountain.id }); return fountain.id; };
   const reply = (status, body) => new Response(JSON.stringify(body), { status });
   window.fetch = async (path, opt = {}) => {
     if (path === '/api/config') return reply(200, { points: 100, reviewPoints: 50, reviewTags: ['물이 깨끗해요', '접근성이 좋아요', '수압이 좋아요', '주변이 깨끗해요', '이용하기 편해요'], minReviewChars: 5, maxReviewChars: 500, radiusM: 2000, maxPhotoBytes: 20971520, demo: true });
     if (path === '/api/fountains') return reply(200, fountains);
     if (path === '/api/mileage') return reply(200, m);
+    if (path === '/api/water-quality') return reply(200, waterQuality);
+    if (path === '/api/reviews/summary') return reply(200, Object.fromEntries(Object.entries(reviews).map(([id, l]) => [id, { count: l.length, average: l.reduce((s, r) => s + r.rating, 0) / l.length }])));
+    if (path.startsWith('/api/reviews?')) return reply(200, { reviews: reviews[new URLSearchParams(path.split('?')[1]).get('fountainId')] ?? [] });
     if (path === '/api/reviews/status') return reply(200, { verified, reviewed });
     if (path === '/api/reviews') {
       const f = fountains.find(x => x.id === opt.body.get('verificationId'));
       reviewed.push(f.id);
+      (reviews[f.id] ??= []).unshift({ rating: Number(opt.body.get('rating')), content: opt.body.get('content').trim(), tags: opt.body.getAll('tags'), createdAt: Date.now(), mine: true });
       m.points += 50;
       m.history.unshift({ type: 'review', points: 50, title: f.name + ' · 리뷰 작성', createdAt: Date.now() });
       return reply(201, { earned: 50, mileage: m });
@@ -2451,10 +2566,85 @@ svg { display: block; }
     iconSize: [33, 42], iconAnchor: [16.5, 41], popupAnchor: [0, -40],
   });
 
+  /* ---------- 별점과 리뷰 보기 ---------- */
+  let ratings = {}; // { 음수대 id: { count, average } }
+  const reviewPanel = $('#reviewPanel');
+  const reviewPanelBody = $('#reviewPanelBody');
+  let panelId = null;
+
+  const starIcon = '<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>';
+  const starRow = n => `<span class="rp-stars" role="img" aria-label="별점 5점 중 ${n}점">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.round(n) ? 'is-on' : ''}">${starIcon}</i>`).join('')}</span>`;
+
+  function ratingHtml(id) {
+    const r = ratings[id];
+    return r
+      ? `<span class="pop-rating" role="img" aria-label="평균 별점 ${r.average.toFixed(1)}점, 리뷰 ${r.count}개">${starIcon}<b>${r.average.toFixed(1)}</b><span>(${fmtNum(r.count)})</span></span>`
+      : `<span class="pop-rating is-empty">${starIcon}<span>별점 없음</span></span>`;
+  }
+
+  async function loadRatings() {
+    ratings = await api('/api/reviews/summary').catch(() => ratings);
+    const popup = markers.get(activeId)?.getPopup();
+    if (popup?.isOpen()) popup.update();
+  }
+
+  function reviewItem(r) {
+    const d = new Date(r.createdAt);
+    return `
+      <li>
+        <div class="rp-meta">${starRow(r.rating)}${r.mine ? '<span class="pill pill--area">내 리뷰</span>' : ''}${r.sample ? '<span class="pill rp-sample">예시</span>' : ''}<time>${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}</time></div>
+        <p>${esc(r.content)}</p>
+        ${r.tags.length ? `<div class="rp-tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      </li>`;
+  }
+
+  async function showReviews(id) {
+    const f = byId(id);
+    if (!f) return;
+    const changed = panelId !== id;
+    panelId = id;
+    $('#reviewPanelTitle').textContent = `${f.name} 리뷰`;
+    reviewPanel.hidden = false;
+    $('.nearby-body').classList.add('has-reviews');
+    if (changed) reviewPanelBody.innerHTML = '<p class="rp-empty">리뷰를 불러오고 있어요…</p>';
+    let html;
+    try {
+      const [{ reviews }] = await Promise.all([api(`/api/reviews?fountainId=${encodeURIComponent(id)}`), loadRatings()]);
+      const r = ratings[id];
+      html = reviews.length
+        ? `${r ? `<div class="rp-summary"><strong>${r.average.toFixed(1)}</strong><span>${starRow(r.average)}<small>리뷰 ${fmtNum(r.count)}개</small></span></div>` : ''}<ul class="rp-list">${reviews.map(reviewItem).join('')}</ul>`
+        : '<p class="rp-empty">아직 리뷰가 없어요.<br />첫 리뷰를 남겨 주세요!</p>';
+    } catch (err) {
+      html = `<p class="rp-empty">${esc(err.message)}</p>`;
+    }
+    if (panelId !== id) return; // 그사이 다른 음수대를 열었거나 닫음
+    reviewPanelBody.innerHTML = html;
+    if (changed) reviewPanelBody.scrollTop = 0;
+  }
+
+  function closeReviews() {
+    if (!panelId) return;
+    const id = panelId;
+    panelId = null;
+    reviewPanel.hidden = true;
+    $('.nearby-body').classList.remove('has-reviews');
+    $(`[data-reviews="${id}"]`)?.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-reviews]');
+    if (btn) showReviews(btn.dataset.reviews).then(() => reviewPanelBody.focus({ preventScroll: true }));
+    else if (e.target.closest('[data-reviews-close]')) closeReviews();
+  });
+
   function popupHtml(f) {
     const route = `https://map.kakao.com/link/to/${encodeURIComponent(f.name.replace(/,/g, ' '))},${f.lat},${f.lng}`;
     return `
-      <strong class="pop-name">${esc(f.name)}</strong>
+      <span class="pop-head">
+        <strong class="pop-name">${esc(f.name)}</strong>
+        ${ratingHtml(f.id)}
+        <button class="pop-reviews" type="button" data-reviews="${f.id}">리뷰보기</button>
+      </span>
       <span class="pop-addr">${esc(f.address)}</span>
       <span class="pop-addr">음수대 ${f.count}대 · ${esc(f.water)}</span>
       ${f.accuracy === 'fountain' ? '' : `<span class="pop-addr">${f.accuracy === 'park' ? '공원 중심 위치' : '대략적인 위치'}예요. 음수대는 공원 안에서 찾아 주세요.</span>`}
@@ -2517,6 +2707,7 @@ svg { display: block; }
     markers.get(activeId)?.setIcon(pinIcon(false));
     activeId = id;
     markers.get(id)?.setIcon(pinIcon(true));
+    if (panelId && panelId !== id) showReviews(id); // 리뷰를 연 채로 다른 음수대를 고르면 따라 바뀜
     $$('.fountain', listEl).forEach(b => b.classList.toggle('is-active', b.dataset.id === id));
   }
 
@@ -2968,6 +3159,7 @@ svg { display: block; }
           <textarea class="review-text" id="reviewContent" name="content" maxlength="${REVIEW_CHARS.max}" placeholder="음수대를 이용한 경험을 자유롭게 작성해 주세요."></textarea>
           <div class="review-photo" id="reviewPhotoRow">${reviewPhotoHtml()}</div>
         </section>
+        <p class="review-public">별점과 후기는 다른 이용자에게 익명으로 공개돼요. 사진은 공개되지 않아요.</p>
         <p class="review-total"><span>리뷰 작성 적립 포인트</span><b>+${REVIEW_POINTS}P</b></p>
         <p class="field-error" id="reviewError" role="alert" hidden></p>
         <button class="btn-primary" type="submit">리뷰 등록하고 ${REVIEW_POINTS}P 받기</button>
@@ -3002,6 +3194,7 @@ svg { display: block; }
       const result = await api('/api/reviews', { method: 'POST', body: data });
       state = result.mileage;
       renderMileageCard();
+      if (panelId) showReviews(panelId); else loadRatings();
       toast(`리뷰 등록 완료! ${result.earned}P가 적립되었어요.`);
       if (review !== r) return;
       modalTitle.textContent = '리뷰 등록 완료';
@@ -3057,7 +3250,8 @@ svg { display: block; }
 
   function waterInfoModal() {
     return `
-      <p class="modal-lead">수돗물, 안심하고 마셔도 될까요? 자주 묻는 질문으로 확인해보세요.</p>
+      ${qualityTable()}
+      <h3 class="q-h3">자주 묻는 질문</h3>
       <div class="stat-row">
         <div class="stat-box"><strong>60+</strong><span>수질 검사 항목</span></div>
         <div class="stat-box"><strong>24시간</strong><span>수질 감시 체계</span></div>
@@ -3174,6 +3368,7 @@ svg { display: block; }
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !modalRoot.hidden) closeModal();
+    else if (e.key === 'Escape' && panelId && sortMenu.hidden) closeReviews();
     else if (e.key === 'Escape' && !sortMenu.hidden) {
       setSortMenu(false);
       sortToggle.focus();
@@ -3314,6 +3509,88 @@ svg { display: block; }
     if (error) error.hidden = true;
   });
 
+  /* ---------- 오늘의 수돗물 수질 ---------- */
+  // 기준은 대전 상수도사업본부 '오늘의 수질정보'의 판정 기준과 같습니다.
+  const Q_ITEMS = [
+    { key: 'turbidity', name: '탁도', unit: 'NTU', digits: 2, limit: '0.5 이하', max: 1, ok: [0, 0.5], desc: '물이 흐린 정도예요. 낮을수록 맑아요.' },
+    { key: 'ph', name: 'pH', unit: '', digits: 1, limit: '5.8~8.5', max: 14, ok: [5.8, 8.5], desc: '산성·알칼리성을 나타내요. 7이 중성이에요.' },
+    { key: 'chlorine', name: '잔류염소', unit: 'mg/L', digits: 2, limit: '4 이하', max: 5, ok: [0.1, 4], desc: '세균을 막고 남은 소독 성분의 농도예요.' },
+    { key: 'color', name: '색도', unit: '도', digits: 0, limit: '5 이하', ok: [0, 5], desc: '물에 색이 있는 정도예요.' },
+    { key: 'taste', name: '맛·냄새', unit: '', limit: '이상 없음', desc: '소독 외의 맛이나 냄새가 있는지 확인해요.' },
+  ];
+  let quality = null;
+  let plantName = '월평'; // 유성구에서 가장 가까운 정수장
+
+  // true 적합 / false 부적합 / null 측정값 없음
+  function qualityOk(item, p) {
+    const v = p[item.key];
+    if (v === null || v === undefined) return null;
+    if (item.key === 'taste') return v === '적합';
+    return v >= item.ok[0] && v <= item.ok[1] && !(item.key === 'chlorine' && v <= item.ok[0]);
+  }
+  const okText = ok => (ok === null ? '측정값 없음' : ok ? '적합' : '부적합');
+  const okClass = ok => (ok === null ? 'is-none' : ok ? 'is-ok' : 'is-bad');
+  const qValue = (item, p) => (p[item.key] === null ? '–' : item.key === 'taste' ? p.taste : p[item.key].toFixed(item.digits));
+  const currentPlant = () => quality?.plants.find(p => p.name === plantName) ?? quality?.plants[0];
+
+  function gaugeSvg(item, value) {
+    const at = (v, r) => { const a = Math.PI * (1 - Math.min(Math.max(v / item.max, 0), 1)); return `${(50 + r * Math.cos(a)).toFixed(2)} ${(50 - r * Math.sin(a)).toFixed(2)}`; };
+    const arc = (from, to, cls) => (to > from ? `<path class="${cls}" d="M${at(from, 40)}A40 40 0 0 1 ${at(to, 40)}"/>` : '');
+    return `<svg class="gauge" viewBox="0 0 100 58" aria-hidden="true">
+      ${arc(0, item.ok[0], 'g-bad')}${arc(item.ok[1], item.max, 'g-bad')}${arc(item.ok[0], item.ok[1], 'g-ok')}
+      ${value === null ? '' : `<path class="g-needle" d="M50 50L${at(value, 29)}"/>`}<circle class="g-hub" cx="50" cy="50" r="4.5"/>
+    </svg>`;
+  }
+
+  function renderQuality() {
+    const p = currentPlant();
+    if (!p) { $('#quality').innerHTML = '<p class="q-empty">수질 정보를 불러오지 못했어요.</p>'; return; }
+    const results = Q_ITEMS.map(i => qualityOk(i, p));
+    const verdict = results.includes(false) ? false : results.includes(null) ? null : true;
+    const title = verdict ? '마시기 적합' : verdict === false ? '마시기 부적합' : '확인이 필요해요';
+    const lead = verdict ? '5개 항목 모두 기준에 맞아요' : verdict === false ? '기준을 벗어난 항목이 있어요' : '측정값이 없는 항목이 있어요';
+    $('#quality').innerHTML = `
+      <div class="q-plants" role="group" aria-label="정수장 선택">${quality.plants.map(x => `<button type="button" data-plant="${esc(x.name)}" aria-pressed="${x === p}">${esc(x.name)}<span> 정수장</span></button>`).join('')}</div>
+      <div class="q-verdict ${okClass(verdict)}">
+        <span class="q-ic"><svg class="ic" aria-hidden="true"><use href="#${verdict ? 'i-check' : 'i-info'}"/></svg></span>
+        <span><strong>${title}</strong><small>${lead}</small></span>
+        <time datetime="${esc(p.date)}">측정일<br />${esc(p.date.replaceAll('-', '.'))}</time>
+      </div>
+      <ul class="q-gauges">${Q_ITEMS.filter(i => i.max).map(i => `
+        <li><b>${i.name}</b>${gaugeSvg(i, p[i.key])}<strong>${qValue(i, p)}<small>${i.unit}</small></strong><span class="q-state ${okClass(qualityOk(i, p))}">${okText(qualityOk(i, p))}</span><small>기준 ${i.limit}</small></li>`).join('')}
+      </ul>
+      <ul class="q-rows">${Q_ITEMS.filter(i => !i.max).map(i => `
+        <li><b>${i.name}</b>${i.key === 'taste' ? '' : `<span>${qValue(i, p)}${i.unit}</span>`}<span class="q-state ${okClass(qualityOk(i, p))}">${okText(qualityOk(i, p))}</span></li>`).join('')}
+      </ul>
+      <p class="q-note">정수장에서 측정한 값이에요 · 출처 <a href="${esc(quality.source)}" target="_blank" rel="noopener">대전 상수도사업본부</a></p>`;
+  }
+
+  function qualityTable() {
+    const p = currentPlant();
+    if (!p) return '';
+    return `
+      <h3 class="q-h3">${esc(p.name)} 정수장 수질 <small>${esc(p.date.replaceAll('-', '.'))} 측정</small></h3>
+      <table class="q-table">
+        <thead><tr><th scope="col">항목</th><th scope="col">측정값</th><th scope="col">기준</th><th scope="col">결과</th></tr></thead>
+        <tbody>${Q_ITEMS.map(i => { const ok = qualityOk(i, p); return `<tr><th scope="row">${i.name}<small>${i.desc}</small></th><td>${i.key === 'taste' ? '–' : `${qValue(i, p)} ${i.unit}`}</td><td>${i.limit}</td><td><span class="q-state ${okClass(ok)}">${okText(ok)}</span></td></tr>`; }).join('')}</tbody>
+      </table>
+      <p class="q-note">정수장에서 측정한 값으로, 음수대마다 따로 검사한 결과는 아니에요. 지하수를 쓰는 음수대에는 해당하지 않아요. 출처 <a href="${esc(quality.source)}" target="_blank" rel="noopener">대전 상수도사업본부 오늘의 수질정보</a></p>`;
+  }
+
+  $('#quality').addEventListener('click', e => {
+    const btn = e.target.closest('[data-plant]');
+    if (!btn) return;
+    plantName = btn.dataset.plant;
+    renderQuality();
+    $(`[data-plant="${plantName}"]`)?.focus();
+  });
+
+  async function loadQuality() {
+    quality = await api('/api/water-quality').catch(() => null);
+    renderQuality();
+  }
+  loadQuality();
+
   /* ---------- initial render ---------- */
   async function loadMileage() {
     state = await api('/api/mileage').catch(() => state);
@@ -3335,6 +3612,7 @@ svg { display: block; }
       FOUNTAINS.push(...fountains);
       renderNearby();
       initMap();
+      loadRatings();
       // 이미 위치를 허용한 사용자만 자동으로 내 위치에서 시작합니다(처음부터 권한 창을 띄우지 않음).
       const perm = await navigator.permissions?.query({ name: 'geolocation' }).catch(() => null);
       if (perm?.state === 'granted') locateMe({ silent: true });
