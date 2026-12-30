@@ -2296,7 +2296,7 @@ svg { display: block; }
   const pass = () => { verified.unshift({ fountainId: fountain.id, verificationId: fountain.id }); return fountain.id; };
   const reply = (status, body) => new Response(JSON.stringify(body), { status });
   window.fetch = async (path, opt = {}) => {
-    if (path === '/api/config') return reply(200, { points: 100, reviewPoints: 50, reviewTags: ['물이 깨끗해요', '접근성이 좋아요', '수압이 좋아요', '주변이 깨끗해요', '이용하기 편해요'], minReviewChars: 5, maxReviewChars: 500, radiusM: 10, maxPhotoBytes: 20971520, demo: true });
+    if (path === '/api/config') return reply(200, { points: 100, reviewPoints: 50, reviewTags: ['물이 깨끗해요', '접근성이 좋아요', '수압이 좋아요', '주변이 깨끗해요', '이용하기 편해요'], minReviewChars: 5, maxReviewChars: 500, radiusM: 2000, maxPhotoBytes: 20971520, demo: true });
     if (path === '/api/fountains') return reply(200, fountains);
     if (path === '/api/mileage') return reply(200, m);
     if (path === '/api/reviews/status') return reply(200, { verified, reviewed });
@@ -2313,8 +2313,8 @@ svg { display: block; }
       if (b.demo) return reply(201, { id: pass(), distance: null, accuracy: null, demo: true });
       const distance = L.latLng(b.lat, b.lng).distanceTo([fountain.lat, fountain.lng]);
       const info = { distance, accuracy: b.accuracy };
-      if (b.accuracy > 50) return reply(422, { error: 'low_accuracy', message: '', ...info });
-      if (distance > 10) return reply(422, { error: 'too_far', message: '', ...info });
+      if (b.accuracy > 2000) return reply(422, { error: 'low_accuracy', message: '', ...info });
+      if (distance > 2000) return reply(422, { error: 'too_far', message: '', ...info });
       return reply(201, { id: pass(), demo: false, ...info });
     }
     m.points += 100; m.visits += 1; m.cups += 1;
@@ -2345,7 +2345,7 @@ svg { display: block; }
     return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
   }
   const distOf = f => distanceM(origin, f);
-  const fmtDist = m => (m < 1000 ? `${Math.round(m)}m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0)}km`);
+  const fmtDist = m => (m < 1000 ? `${Math.round(m)}m` : `${Number((m / 1000).toFixed(m < 10000 ? 1 : 0))}km`);
   const nearest = (n, list = FOUNTAINS) => [...list].sort((a, b) => distOf(a) - distOf(b)).slice(0, n);
 
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -2672,7 +2672,7 @@ svg { display: block; }
         <span class="vb-ic"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span>
         <span class="vb-text">
           <strong>음수대에서 텀블러 인증하고 ${POINTS_PER_VERIFY}P 받기</strong>
-          <span>GPS ${VERIFY_RADIUS_M}m 이내 확인 + 텀블러 촬영</span>
+          <span>GPS ${fmtDist(VERIFY_RADIUS_M)} 이내 확인 + 텀블러 촬영</span>
         </span>
         <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
       </button>
@@ -2706,14 +2706,14 @@ svg { display: block; }
   }
 
   function gpsPanelHtml({ gps: g, busy }) {
-    let panelCls = '', panelTitle = `음수대에서 ${VERIFY_RADIUS_M}m 이내인지 확인해요`, panelDesc = '‘내 위치 확인하기’를 누르고 위치 권한을 허용해 주세요.';
+    let panelCls = '', panelTitle = `음수대에서 ${fmtDist(VERIFY_RADIUS_M)} 이내인지 확인해요`, panelDesc = '‘내 위치 확인하기’를 누르고 위치 권한을 허용해 주세요.';
     if (busy) {
       panelTitle = '현재 위치를 확인하고 있어요…';
       panelDesc = 'GPS 신호를 받는 중이에요. 잠시만 기다려 주세요.';
     } else if (g && g.ok === false) {
       panelCls = ' is-far';
-      panelTitle = `음수대에서 약 ${Math.max(1, Math.round(g.dist))}m 떨어져 있어요`;
-      panelDesc = `인증은 음수대 ${VERIFY_RADIUS_M}m 이내에서만 가능해요. 음수대 가까이 이동한 뒤 다시 확인해 주세요.${g.accuracy ? ` (GPS 오차 ±${Math.round(g.accuracy)}m)` : ''}`;
+      panelTitle = `음수대에서 약 ${fmtDist(Math.max(1, g.dist))} 떨어져 있어요`;
+      panelDesc = `인증은 음수대 ${fmtDist(VERIFY_RADIUS_M)} 이내에서만 가능해요. 음수대 가까이 이동한 뒤 다시 확인해 주세요.${g.accuracy ? ` (GPS 오차 ±${Math.round(g.accuracy)}m)` : ''}`;
     } else if (g && g.error === 'low_accuracy') {
       panelCls = ' is-far';
       panelTitle = `GPS 오차가 너무 커요 (±${Math.round(g.accuracy)}m)`;
@@ -2743,7 +2743,7 @@ svg { display: block; }
   function verifyStep1Html() {
     return `
       ${verifyStepsHtml()}
-      <p class="modal-lead">가까운 음수대나 지도에서 선택한 음수대를 고르고, 그 앞에서 내 위치를 확인해요. <b>${VERIFY_RADIUS_M}m 이내</b>일 때만 인증할 수 있어요.</p>
+      <p class="modal-lead">가까운 음수대나 지도에서 선택한 음수대를 고르고, 그 앞에서 내 위치를 확인해요. <b>${fmtDist(VERIFY_RADIUS_M)} 이내</b>일 때만 인증할 수 있어요.</p>
       <label class="field">
         <span class="field-label">인증할 음수대</span>
         <select id="verifyFountain"${verify.busy ? ' disabled' : ''}>
@@ -2759,7 +2759,7 @@ svg { display: block; }
     const f = byId(verify.fountainId) || FOUNTAINS[0];
     const loc = verify.demo
       ? '데모 위치 · 음수대 앞'
-      : `음수대에서 약 ${Math.max(1, Math.round(verify.gps ? verify.gps.dist : 0))}m${verify.gps && verify.gps.accuracy ? ` (±${Math.round(verify.gps.accuracy)}m)` : ''}`;
+      : `음수대에서 약 ${fmtDist(Math.max(1, verify.gps ? verify.gps.dist : 0))}${verify.gps && verify.gps.accuracy ? ` (±${Math.round(verify.gps.accuracy)}m)` : ''}`;
     return `
       ${verifyStepsHtml()}
       <p class="loc-chip"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(f.name)} · ${esc(loc)}</span></p>
@@ -3077,7 +3077,7 @@ svg { display: block; }
         </details>
         <details>
           <summary>물 마일리지는 어떻게 적립되나요?<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
-          <p>음수대를 선택하고 그 앞에서 <b>${VERIFY_RADIUS_M}m 이내</b>인지 GPS로 확인한 뒤, 음수대에서 텀블러를 촬영해 인증하면 <b>${POINTS_PER_VERIFY}P</b>가 적립됩니다. 위치를 인증한 음수대에 리뷰를 쓰면 <b>${REVIEW_POINTS}P</b>를 더 받을 수 있어요. 적립한 포인트는 마일리지 내역에서 확인할 수 있어요.</p>
+          <p>음수대를 선택하고 그 앞에서 <b>${fmtDist(VERIFY_RADIUS_M)} 이내</b>인지 GPS로 확인한 뒤, 음수대에서 텀블러를 촬영해 인증하면 <b>${POINTS_PER_VERIFY}P</b>가 적립됩니다. 위치를 인증한 음수대에 리뷰를 쓰면 <b>${REVIEW_POINTS}P</b>를 더 받을 수 있어요. 적립한 포인트는 마일리지 내역에서 확인할 수 있어요.</p>
         </details>
       </div>`;
   }
