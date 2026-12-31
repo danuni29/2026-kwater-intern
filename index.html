@@ -1365,6 +1365,10 @@ svg { display: block; }
 
 .modal-lead { font-size: 14.5px; line-height: 1.6; color: #566a85; margin-bottom: 14px; }
 
+/* 음수대 목록의 거리 기준 */
+.field-note { margin-left: 6px; font-size: 12.5px; font-weight: 600; color: #5b6f8a; }
+.review-place .field-note { display: block; margin: 0 0 6px; }
+
 /* modal: event (이미지가 화면 높이에 맞춰 한눈에 보임) */
 .is-event .modal { width: auto; max-width: min(500px, 100%); max-height: none; }
 .is-event .modal-head { position: absolute; z-index: 1; top: 0; right: 0; padding: 12px; }
@@ -2909,8 +2913,38 @@ svg { display: block; }
   }
   function resetVerify(fountainId) {
     if (verify) revokePhoto();
-    verify = { fountainId: fountainId || activeId || nearest(1)[0]?.id, step: 1, gps: null, busy: false, demo: false, id: null, photoUrl: null, photoFile: null };
+    verify = { fountainId: fountainId || nearest(1)[0]?.id, picked: !!fountainId, locating: false, step: 1, gps: null, busy: false, demo: false, id: null, photoUrl: null, photoFile: null };
   }
+
+  // 지도에서 말풍선을 열어 둔 음수대만 '직접 고른 음수대'로 봅니다.
+  const pickedId = () => (markers.get(activeId)?.isPopupOpen() ? activeId : null);
+
+  // 인증·리뷰 창을 열면 바로 내 위치를 찾아, 가까운 음수대부터 보여주고 가장 가까운 곳을 골라 둡니다.
+  function autoLocate(v) {
+    if (!window.isSecureContext || !('geolocation' in navigator)) return;
+    v.locating = origin.kind !== 'me'; // 이미 내 위치를 알면 화면은 그대로 두고 조용히 갱신
+    const done = apply => {
+      v.locating = false;
+      if (!isLive(v) || v.busy || (v === review ? v.id : v.step !== 1)) return;
+      apply();
+      renderGps(v);
+    };
+    navigator.geolocation.getCurrentPosition(pos => {
+      showMe(pos);
+      done(() => {
+        if (v.picked) return;
+        v.fountainId = nearest(1)[0]?.id;
+        if (v === review) v.id = v.verified.find(x => x.fountainId === v.fountainId)?.verificationId ?? null;
+      });
+    }, err => done(() => {
+      if (!v.gps && origin.kind !== 'me') v.gps = { error: err.code === 1 ? 'denied' : err.code === 3 ? 'timeout' : 'unavailable' };
+    }), { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+  }
+
+  const fountainSelectHtml = (v, attrs) => `<select ${attrs}${v.busy || v.locating ? ' disabled' : ''}>${v.locating && !v.picked
+    ? '<option>내 위치에서 가까운 음수대를 찾고 있어요…</option>'
+    : fountainOptions(v.fountainId)}</select>`;
+  const originNote = v => (v.locating ? '' : `<small class="field-note">${ORIGIN_LABEL[origin.kind]} 가까운 순</small>`);
 
   function verifyStepsHtml() {
     const s = verify.step;
@@ -2918,11 +2952,11 @@ svg { display: block; }
     return `<div class="verify-steps">${step(1, '위치 확인')}${step(2, '텀블러 촬영')}${step(3, '포인트 적립')}</div>`;
   }
 
-  function gpsPanelHtml({ gps: g, busy }) {
+  function gpsPanelHtml({ gps: g, busy, locating }) {
     let panelCls = '', panelTitle = `음수대에서 ${fmtDist(VERIFY_RADIUS_M)} 이내인지 확인해요`, panelDesc = '‘내 위치 확인하기’를 누르고 위치 권한을 허용해 주세요.';
-    if (busy) {
+    if (busy || locating) {
       panelTitle = '현재 위치를 확인하고 있어요…';
-      panelDesc = 'GPS 신호를 받는 중이에요. 잠시만 기다려 주세요.';
+      panelDesc = '위치 권한을 물어보면 ‘허용’을 눌러 주세요. 잠시만 기다려 주세요.';
     } else if (g && g.ok === false) {
       panelCls = ' is-far';
       panelTitle = `음수대에서 약 ${fmtDist(Math.max(1, g.dist))} 떨어져 있어요`;
@@ -2956,15 +2990,13 @@ svg { display: block; }
   function verifyStep1Html() {
     return `
       ${verifyStepsHtml()}
-      <p class="modal-lead">가까운 음수대나 지도에서 선택한 음수대를 고르고, 그 앞에서 내 위치를 확인해요. <b>${fmtDist(VERIFY_RADIUS_M)} 이내</b>일 때만 인증할 수 있어요.</p>
+      <p class="modal-lead">인증할 음수대가 맞는지 보고, 그 앞에서 내 위치를 확인해 주세요. <b>${fmtDist(VERIFY_RADIUS_M)} 이내</b>일 때만 인증할 수 있어요.</p>
       <label class="field">
-        <span class="field-label">인증할 음수대</span>
-        <select id="verifyFountain"${verify.busy ? ' disabled' : ''}>
-          ${fountainOptions(verify.fountainId)}
-        </select>
+        <span class="field-label">인증할 음수대${originNote(verify)}</span>
+        ${fountainSelectHtml(verify, 'id="verifyFountain"')}
       </label>
       ${gpsPanelHtml(verify)}
-      <button class="btn-primary" type="button" data-verify-gps${verify.busy ? ' disabled' : ''}>${verify.gps ? '내 위치 다시 확인하기' : '내 위치 확인하기'}</button>
+      <button class="btn-primary" type="button" data-verify-gps${verify.busy || verify.locating ? ' disabled' : ''}>${verify.gps ? '내 위치 다시 확인하기' : '내 위치 확인하기'}</button>
       ${demoAllowed ? `<button class="link-btn" type="button" data-verify-demo${verify.busy ? ' disabled' : ''}>GPS 없이 데모 위치로 확인하기 (테스트용)</button>` : ''}`;
   }
 
@@ -3108,7 +3140,7 @@ svg { display: block; }
   }
 
   function startReview(fountainId) {
-    review = { fountainId: fountainId || nearest(1)[0]?.id, id: null, gps: null, busy: false, sending: false, verified: [], reviewed: [], photoUrl: null, photoFile: null };
+    review = { fountainId: fountainId || nearest(1)[0]?.id, picked: !!fountainId, locating: false, id: null, gps: null, busy: false, sending: false, verified: [], reviewed: [], photoUrl: null, photoFile: null };
     const r = review;
     api('/api/reviews/status').then(st => {
       if (review !== r || r.busy || r.id) return;
@@ -3116,9 +3148,13 @@ svg { display: block; }
       r.reviewed = st.reviewed;
       // 고른 음수대가 없으면 방금 위치를 인증한 음수대를 먼저 보여줍니다.
       const recent = st.verified.find(v => !st.reviewed.includes(v.fountainId));
-      if (!fountainId && recent) r.fountainId = recent.fountainId;
+      if (!fountainId && recent) { r.fountainId = recent.fountainId; r.picked = true; }
       pickReviewFountain(r.fountainId);
-    }).catch(() => { /* 상태를 못 받아도 위치 인증부터 진행할 수 있음 */ });
+    }).catch(() => { /* 상태를 못 받아도 위치 인증부터 진행할 수 있음 */ }).then(() => {
+      if (review !== r || r.busy || r.id) return;
+      autoLocate(r);
+      renderReviewPlace();
+    });
   }
 
   function pickReviewFountain(id) {
@@ -3141,11 +3177,11 @@ svg { display: block; }
         <button class="link-btn" type="button" data-review-change>다른 음수대 리뷰 쓰기</button>`;
     }
     return `
-      <div class="field"><select id="reviewFountain" aria-label="방문한 음수대"${review.busy ? ' disabled' : ''}>${fountainOptions(review.fountainId)}</select></div>
+      <div class="field">${originNote(review)}${fountainSelectHtml(review, 'id="reviewFountain" aria-label="방문한 음수대"')}</div>
       ${done
         ? '<p class="stars-text">이미 리뷰를 작성한 음수대예요. 다른 음수대를 골라 주세요.</p>'
         : `${gpsPanelHtml(review)}
-          <button class="shot-btn" type="button" data-review-gps${review.busy ? ' disabled' : ''}><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>위치 인증하기</button>
+          <button class="shot-btn" type="button" data-review-gps${review.busy || review.locating ? ' disabled' : ''}><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>위치 인증하기</button>
           ${demoAllowed ? `<button class="link-btn" type="button" data-review-demo${review.busy ? ' disabled' : ''}>GPS 없이 데모 위치로 인증하기 (테스트용)</button>` : ''}`}`;
   }
 
@@ -3421,9 +3457,9 @@ svg { display: block; }
     const justVerified = verify?.step === 3 ? verify.fountainId : null;
     dropReviewPhoto();
     review = null;
-    if (name === 'verify') resetVerify(activeId);
+    if (name === 'verify') { resetVerify(pickedId()); autoLocate(verify); }
     else if (verify) { revokePhoto(); verify = null; }
-    if (name === 'review') startReview(justVerified || activeId);
+    if (name === 'review') startReview(justVerified || pickedId());
     modalTitle.textContent = typeof tpl.title === 'function' ? tpl.title() : tpl.title;
     modalBody.innerHTML = tpl.html();
     modalRoot.classList.toggle('is-event', name.startsWith('event'));
@@ -3539,7 +3575,7 @@ svg { display: block; }
   modalBody.addEventListener('change', e => {
     if (!review) return;
     reviewError('');
-    if (e.target.id === 'reviewFountain') pickReviewFountain(e.target.value);
+    if (e.target.id === 'reviewFountain') { review.picked = true; pickReviewFountain(e.target.value); }
     else if (e.target.name === 'rating') {
       const n = Number(e.target.value);
       $$('.stars label', modalBody).forEach((l, i) => l.classList.toggle('is-on', i < n));
@@ -3579,6 +3615,7 @@ svg { display: block; }
     const select = e.target.closest('#verifyFountain');
     if (select && verify) {
       verify.fountainId = select.value;
+      verify.picked = true;
       verify.gps = null;
       verify.demo = false;
       renderVerify();
